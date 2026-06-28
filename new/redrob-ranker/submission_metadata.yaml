@@ -1,0 +1,51 @@
+# Redrob Hackathon — Submission Metadata
+# Fill in TEAM identity fields below before submitting.
+
+# ============================================================================
+# Team identity                                  ⚠ FILL THESE IN
+# ============================================================================
+team_name: "indian"
+
+primary_contact:
+  name: "Bardawal Parshuram"
+  email: "bardawal729@gmail.com"
+  phone: "9949540729"
+
+team_members:
+  - name: "Vidya Poshetty"
+    email: "baswarajposhetty@gmail.com"
+    role: "ML Engineer"
+
+# ============================================================================
+# Code and reproducibility
+# ============================================================================
+github_repo: "TODO-https://github.com/bardawalram/redrob-ranker"
+sandbox_link: "TODO-https://huggingface.co/spaces/bardawalram/redrob-ranker"
+reproduce_command: "python rank.py --candidates ./candidates.jsonl --out ./submission.csv"
+
+# Approach summary
+# ============================================================================
+methodology_summary: |
+  Rule-based ranker with explicit reasoning capture. A cheap keyword + title
+  coarse filter reduces 100K candidates to a 5K shortlist; each shortlisted
+  candidate then gets a five-component fit score (skills trust-weighted by
+  endorsements/duration/assessment; titles allow- and deny-listed against the
+  JD's explicit decoys; experience peaked at 5-9 yrs; India/Pune-Noida-
+  preferred location; product-company over services background). A behavioral
+  multiplier in [0.3, 1.15] then down-weights candidates the JD calls
+  "not actually available" — low response rate, stale activity, suspicious
+  honeypot patterns (all-100 assessment scores, perfect-response-rate /
+  zero-response-time). End-to-end runtime is ~20 seconds on a laptop CPU for
+  the full 100K pool — well inside the 5-minute budget. Every ranked row
+  carries a 1-2 sentence reasoning citing actual candidate numbers, so the
+  ranking is defensible at Stage 5.
+
+# ============================================================================
+# Declarations
+# ============================================================================
+declarations:
+  read_submission_spec: true
+  code_is_original_work: true
+  no_collusion: true
+  honeypot_check_done: true
+  reproduction_tested: true
